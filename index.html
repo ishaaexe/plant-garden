@@ -370,10 +370,16 @@
         var created = new Date(d.created_at);
         var ageMin = Math.round((now - created) / 60000);
         var offline = ageMin > SAFETY.offlineMinutes;
-        var npkText = (n === null && ph === null && k === null) ? "waiting for NPK sensor" : n + " / " + ph + " / " + k + " mg/kg";
+       var npkText = (n === null && ph === null && k === null)
+    ? "waiting for NPK sensor"
+    : n + " / " + ph + " / " + k +
+      " mg/kg (DEMO - not actual measurements)";
 
         document.getElementById("readings").innerHTML =
-          "💧 Soil moisture: " + moisture + " %<br>🌡️ Temperature: " + temp + " °C<br>☁️ Humidity: " + humidity + " %<br>🧪 N / P / K: " + npkText;
+    "💧 Soil moisture: " + moisture + " %" +
+    "<br>🌡️ Temperature: " + temp + " °C" +
+    "<br>☁️ Humidity: " + humidity + " %" +
+    "<br>🧪 N / P / K: " + npkText;
         document.getElementById("updated").innerHTML =
           "Last sensor update: " + created.toLocaleString() + " (" + ageMin + " min ago). Refreshes every 15 seconds.";
 
